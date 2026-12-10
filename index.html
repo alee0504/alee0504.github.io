@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Albert J. Lee: interpretability, alignment, and safety of LLMs: finding where a model behavior comes from, changing it, and checking the change. ML Ph.D. candidate at Georgia Tech.">
+<meta name="description" content="Albert J. Lee: LLM post-training and model internals, and humanoid robot learning. ML Ph.D. candidate at Georgia Tech; research intern at PIA Robotics.">
 <title>Albert J. Lee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,6 +178,12 @@ figure.demo figcaption .label { margin-right: 8px; }
 .refs { font-family: var(--mono); font-size: var(--t-xs); color: var(--faint); letter-spacing: 0.01em; }
 .lede { margin: 0; font-size: var(--t-s); color: var(--muted); max-width: 66ch; }
 
+.sub b { color: var(--fg); font-weight: 600; }
+.sub .venue { font-style: italic; }
+.yt { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--rule); }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+section h3:first-of-type { margin-top: 0; }
+
 footer {
   font-family: var(--mono);
   font-size: var(--t-xs);
@@ -200,17 +206,18 @@ footer {
 
   <header>
     <h1>Albert J. Lee</h1>
-    <p class="role">Ph.D. candidate, Machine Learning · Georgia Tech</p>
+    <p class="role">Ph.D. candidate, Machine Learning · Georgia Tech &nbsp;/&nbsp; Research Intern · PIA Robotics</p>
 
     <div class="bio">
-      <p>I work on understanding and correcting the behavior of language models: finding where a behavior comes from inside the model, changing it, and checking that the change does what it appears to and nothing else. My Ph.D. studies failures such as deferring to a confident but wrong suggestion, a sycophancy-like behavior, in medical LLMs and VLMs, where a wrong answer has a real cost.</p>
-      <p>My tools are causal interventions on model internals (activation patching, steering, probing), targeted post-training (SFT and RL with verifiable rewards), and counterfactual evaluations that measure side effects as well as the intended fix. A recurring theme is skepticism about my own tools: I test whether an interpretability result or a fix really means what it seems to.</p>
-      <p>I'm finishing a Ph.D. in Machine Learning at Georgia Tech (expected December 2026), advised by Cassie S. Mitchell, after training in neuroscience. Before and alongside this I've worked on ML for biology and medicine, including a 2026 internship at LG AI Research, and most recently humanoid robot learning. I've changed fields a few times, and learning a new one from the ground up is the part I enjoy most.</p>
-      <p class="market"><strong>I'm on the job market</strong> for research scientist roles in LLM safety and interpretability, starting in early 2027.</p>
+      <p>I study what training changes in a model's behavior, in language models and in robots. In language models I find where an unwanted behavior comes from inside the model, change it with targeted post-training or steering, and measure what the change takes away as well as what it fixes. My Ph.D. work does this for a sycophancy-like failure, following a confident but wrong suggestion, in medical question answering, where a wrong answer has a real cost.</p>
+      <p>I'm finishing a Ph.D. in Machine Learning at Georgia Tech (expected May 2027), advised by Cassie S. Mitchell, after training in neuroscience. Since August 2026 I've been a research intern at PIA Robotics, a humanoid startup, where I started with no robotics background and now train whole-body control policies that run on a Unitree G1, including backflips and side flips. I've changed fields a few times, and learning a new one from the ground up is the part I enjoy most.</p>
+      <p class="market"><strong>I'm on the job market</strong> for research scientist and research engineer roles in LLM post-training and alignment and in robot learning, starting in 2027.</p>
     </div>
 
     <ul class="links">
       <li><a href="cv.pdf">CV</a></li>
+      <li><a href="robotics/">Robot learning</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLZHJzPpuXV9A">Robot videos</a></li>
       <!-- <li><a href="PASTE_GOOGLE_SCHOLAR_URL">Google Scholar</a></li> -->
       <li><a href="https://github.com/alee0504">GitHub</a></li>
       <!-- <li><a href="PASTE_LINKEDIN_URL">LinkedIn</a></li> -->
@@ -219,16 +226,16 @@ footer {
 
     <div class="focus">
       <div>
-        <span class="label">Interpretability</span>
-        <p>Causal interventions that locate where a behavior comes from and test whether changing it works.</p>
+        <span class="label">Post-training</span>
+        <p>SFT, LoRA, and GRPO aimed at a specific behavior, judged on its side effects as well as the fix.</p>
       </div>
       <div>
-        <span class="label">Alignment &amp; post-training</span>
-        <p>Correcting unwanted behavior with SFT, RL with verifiable rewards, and targeted steering.</p>
+        <span class="label">Model internals</span>
+        <p>Activation patching and steering that show where a behavior comes from and test whether changing it works.</p>
       </div>
       <div>
-        <span class="label">Evaluation</span>
-        <p>Counterfactual tests that separate the intended fix from its side effects, and audits of interpretability claims.</p>
+        <span class="label">Robot learning</span>
+        <p>Whole-body control for a humanoid, from simulation to a real Unitree G1.</p>
       </div>
     </div>
   </header>
@@ -242,7 +249,7 @@ footer {
       </li>
       <li class="entry">
         <span class="meta">Aug 2026</span>
-        <div class="body"><p>Joined PIA Robotics, a pre-seed humanoid startup, as a research intern.</p></div>
+        <div class="body"><p>Joined PIA Robotics, a humanoid startup, as a research intern.</p></div>
       </li>
       <li class="entry">
         <span class="meta">May 2026</span>
@@ -253,78 +260,97 @@ footer {
 
   <section id="research">
     <h2>Research</h2>
-    <p class="lede">A model shown a suggested answer tends to follow it, a sycophancy-like behavior that matters when the suggestion is wrong and a wrong answer has a real cost. Fixes for it are usually scored only on what they block. My work also measures what they take away, finds where the behavior lives inside the model, and tests fixes aimed at that place, while checking that the interpretability tools I rely on show what they seem to.</p>
+
+    <h3>Language models: post-training and model internals</h3>
+    <p class="lede">A model shown a suggested answer tends to follow it. Fixes for this are usually scored only on the wrong suggestions they block. I also measure what they cost when the suggestion is right, and use the model's internals to aim the fix.</p>
     <ul class="list">
       <li class="entry">
         <span class="meta">2026</span>
         <div class="body">
-          <span class="title">What a robustness fix gains and loses inside the model</span>
-          <p>Fine-tuning Llama-3.1-8B-Instruct to resist wrong diagnostic suggestions raised its accuracy under wrong suggestions from 30.5% to 71.5%, but cut it under correct ones from 89.1% to 62.2%.</p>
-          <p>The model did not get worse at telling right suggestions from wrong; that ability improved (AUROC 0.684 → 0.741). What it lost was its bias toward following suggestions. Cross-model activation patching places the two changes at different tokens: the bias at the suggestion, the discrimination gain at the answer options. So steering only the suggestion tokens recovers 59% of the lost accuracy while keeping 79% of the discrimination gain, and holds on held-out questions.</p>
-          <span class="refs">KL-regularized LoRA, compared with GRPO; also Qwen2.5-7B · ACL ARR 2026 submission</span>
-        </div>
-      </li>
-      <li class="entry">
-        <span class="meta">2025 – 2026</span>
-        <div class="body">
-          <span class="title">What defenses against wrong suggestions cost</span>
-          <p>Defenses in medical QA are scored with wrong suggestions and sometimes with none, and BiasMedQA, the medical benchmark for this behavior, contains only wrong ones. Such scores cannot tell resisting wrong suggestions from ignoring every suggestion. I paired each wrong suggestion in BiasMedQA with the same sentence naming the correct option, adding no evidence.</p>
-          <p>Activation steering and three prompting defenses all weakened wrong suggestions but also cut the benefit of correct ones, in every model on BiasMedQA (Llama-3.1-8B, Mistral-7B, Qwen2.5-7B). The usual check, accuracy with no suggestion, can hide this: few-shot prompting raised Mistral-7B's no-suggestion accuracy by 2.9 points while lowering its accuracy with a correct suggestion by 16.9. Attention heads ranked by how much they read wrong suggestions also carry correct ones, so blocking them does not separate the two. A simple gate that drops a suggestion only when, without it, the model gives its named option little probability loses less than random deletion at the same gain, in every model on both datasets.</p>
-          <span class="refs">BiasMedQA, MedMCQA · ACL ARR 2026 submission</span>
+          <span class="title">Disentangling Suggestion Bias and Discrimination in Fine-Tuned Language Models</span>
+          <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">Under review, ACL Rolling Review</span></span>
+          <p>Fine-tuning Llama-3.1-8B to resist wrong diagnostic suggestions also costs accuracy when the suggestion is right. The loss comes from weaker suggestion bias, not weaker discrimination, which rises (AUROC 0.684 → 0.741). Activation patching places the two changes at different tokens, so steering only the suggestion tokens recovers 59% of the lost accuracy while keeping 79% of the discrimination gain.</p>
         </div>
       </li>
       <li class="entry">
         <span class="meta">2026</span>
         <div class="body">
-          <span class="title">Whether an interpretability result means what it seems to</span>
-          <p>When an authoritative wrong text prompt flips a VLM's answer about a medical image, activation patching can repair the answer, and it is tempting to read that as restoring evidence from the image. Swapping in a donor from a different case recovers just as much (98–103% of same-case recovery, across 5 VLMs), so the repair need not come from the image at all.</p>
-          <p>Controls check the intervention itself: forward and reverse patches move the answer margin in opposite directions, identity replay is exact, and the selected heads exceed all 95 matched-random component sets by at least 3.5×.</p>
-          <span class="refs">SLAKE, VQA-RAD · AAAI 2027 submission</span>
-        </div>
-      </li>
-      <li class="entry">
-        <span class="meta">2026 –</span>
-        <div class="body">
-          <span class="title">Applying rules without being swayed by irrelevant goals</span>
-          <p>A treatment-eligibility judgment should change when the rules change, but not when only the patient's stated goal changes. I build counterfactual tests of exactly that on synthetic treatment-decision tasks, trace the failure to about 2% of attention heads, and post-train only those heads (SFT and RL with verifiable rewards). I compare against random-head and full-parameter updates on both the fix and its side effects, such as wrongly excluding permitted options.</p>
-          <span class="refs">ongoing</span>
+          <span class="title">When the Suggestion Is Right: The Cost of Sycophancy Defenses in Medical QA</span>
+          <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">Under review, ACL Rolling Review</span></span>
+          <p>I pair each wrong suggestion with the same sentence naming the correct answer and compare each defense with random deletion of the suggestion at the same gain. Published prompt defenses cost Llama-3.1-8B 5.1–14.5 points more accuracy under correct suggestions than random deletion on MedMCQA, a cost that checks without suggestions miss. Gates that use the model's answer without the suggestion keep more of that accuracy in all three models on both datasets.</p>
         </div>
       </li>
       <li class="entry">
         <span class="meta">2026</span>
         <div class="body">
-          <span class="title">Causal discovery from single-cell perturbation data</span>
-          <p>At LG AI Research I developed DCCD-J, a differentiable method that recovers causal graphs from interventional data with latent confounders and feedback loops. It replaces the prior method's alternating covariance estimation, which collapses on real data, with a jointly optimized Cholesky parameterization, and achieved the best held-out likelihood on all 5 benchmarks and confounder-recovery F1 of 0.93 versus 0.23 under dense confounding. I also used attribution from single-cell foundation models (scFoundation, scLong) to choose the gene set.</p>
-          <span class="refs">NeurIPS 2026 AI4DD workshop (co-first author)</span>
-        </div>
-      </li>
-      <li class="entry">
-        <span class="meta">2022 – 2026</span>
-        <div class="body">
-          <span class="title">Building ontology structure into representations</span>
-          <p>HiCo-EL builds an ontology's type hierarchy into bi-encoder entity linking: +3.7 R@1 on MedMentions and +9.6 on diseases unseen in training. It is the linking step in the lab's text-to-knowledge tools, between mention extraction (CCS Explorer, TrialSieve) and reasoning over a UMLS concept graph (SemNet Explorer), which I also contributed to.</p>
-          <span class="refs">EMNLP 2026 (first author) · IEEE BigData 2022 · Bioengineering 2025 · BDCC 2026</span>
-        </div>
-      </li>
-      <li class="entry">
-        <span class="meta">2016 – 2025</span>
-        <div class="body">
-          <span class="title">Disease modeling and clinical ML</span>
-          <p>A meta-analysis of 227 ALS mouse studies, then a feedback model whose eigenvalues show the disease state turning unstable around onset; and interpretable ML on Rey Complex Figure and MoCA scores in 926 cognitively normal adults. I led the lab's ALS team as an undergraduate.</p>
-          <span class="refs">IJMS 2025 (co-first) · Front. Neurosci. 2022 (first) · J. Clin. Med. 2025 (first)</span>
+          <span class="title">Learning from All-Wrong Answer Groups with First-Token Search</span>
+          <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">In preparation</span></span>
+          <p>When every sampled answer to a question is wrong, GRPO gets no learning signal from it. FTS-GRPO recovers the signal by searching the model's ranked first tokens for a correct answer during training, and improves TriviaQA exact match over continued GRPO by 1.07–2.50 points across Qwen3-8B, Llama-3.1-8B, and Qwen3-14B.</p>
         </div>
       </li>
     </ul>
+
+    <h3>Robot learning</h3>
+    <figure class="demo">
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLZHJzPpuXV9A" title="Robot demo videos, PIA Robotics" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption><span class="label">Videos</span>Our Unitree G1 at PIA Robotics, including backflips, side flips, and cartwheels. <a href="https://www.youtube.com/playlist?list=PLZHJzPpuXV9A">Open the playlist on YouTube</a>.</figcaption>
+    </figure>
+    <ul class="list">
+      <li class="entry">
+        <span class="meta">PIA · 2026</span>
+        <div class="body">
+          <span class="title">Acrobatic whole-body motions on a real humanoid</span>
+          <p>I trained SuperMimic-based motion-tracking policies, which learn a differentiable world model of the robot and backpropagate through imagined rollouts, and ran them on our G1 for highly dynamic motions such as backflips, side flips, and cartwheels. Earlier, I developed the company's sim-to-real pipeline for whole-body locomotion in about two months: PPO in Isaac Lab, sim-to-sim checks in MuJoCo, and deployment on the G1 in C++. <a href="robotics/">More on the robot page</a>.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="meta">2026</span>
+        <div class="body">
+          <span class="title">Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking</span>
+          <span class="sub"><b>A. J. B. Lee</b> · <span class="venue">In preparation</span></span>
+          <p>A policy trained on many motions wastes practice on what it already does well and on what it cannot yet do at all. SGAP favors intervals the robot sometimes completes unassisted and gives rarely completed ones extra attempts with temporary torso support. At equal budgets on a simulated G1 (3 seeds), it raised success on hard LAFAN1 segments to 73.3% from 57.7% with SONIC's failure-based sampling.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h3>Biomedical ML</h3>
+    <ul class="list">
+      <li class="entry">
+        <span class="meta">2026</span>
+        <div class="body">
+          <span class="title">Homeostatic Landscape Mapping: From Pathological Displacement to Restorative Leverage in Alzheimer's Disease</span>
+          <span class="sub">X. Guo*, J. Xie*, <b>A. J. B. Lee</b>*, et al., C. S. Mitchell · <span class="venue">Under review, Nature Biomedical Engineering</span> · *Equal contribution</span>
+          <p>Learns disease-directed dynamics from cognitively normal to AD/MCI tau-PET states with flow matching, then trains a controller against the frozen dynamics to model restoration. Without staging supervision it reproduces the Braak ordering of regional tau (Spearman ρ = 0.51 in ADNI, 0.41 in NACC).</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="meta">2026</span>
+        <div class="body">
+          <span class="title">HiCo-EL: Encoding Ontology Structure into Bi-Encoder Entity Linking</span>
+          <span class="sub"><b>A. J. B. Lee</b>, P. Bathala, P. Malhotra, C. Ye, C. S. Mitchell · <span class="venue">Findings of EMNLP 2026</span></span>
+          <p>Builds an ontology's type hierarchy into a bi-encoder entity linker through hierarchical contrastive pretraining. State-of-the-art R@1 on MedMentions (72.1 vs. 68.4) and NCBI Disease, with a 9.6-point gain on diseases unseen in training.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="meta">2026</span>
+        <div class="body">
+          <span class="title">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders</span>
+          <span class="sub"><b>A. J. B. Lee</b>*, J. Kang*, S. Kim*, H. Jeong · <span class="venue">NeurIPS 2026 Workshop on AI for Drug Discovery</span> · *Equal contribution</span>
+          <p>Work from LG AI Research. DCCD-J replaces an alternating covariance estimate that collapses on real single-cell perturbation data with a jointly optimized Cholesky parameterization, and achieves the best held-out likelihood on all 5 benchmarks and confounder-recovery F1 of 0.93 vs. 0.23.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="note">Earlier work on biomedical information extraction (CCS Explorer, IEEE BigData 2022 oral; TrialSieve; SemNet Explorer) and on ALS disease dynamics and clinical ML (six journal articles in all) is listed in my <a href="cv.pdf">CV</a>.</p>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
     <ul class="list tight">
-      <li class="entry" id="robotics">
+      <li class="entry">
         <span class="meta">08/2026 – present</span>
         <div class="body">
           <span class="title">PIA Robotics · Research Intern</span>
-          <p>With no robotics background, I built a pre-seed humanoid startup's learning pipeline from scratch and had a whole-body control policy running on its Unitree G1 in about two months (<a href="robotics/">details and demo</a>).</p>
+          <p>Seed-stage humanoid startup. Whole-body control and sim-to-real on a Unitree G1 (<a href="robotics/">robot page</a>).</p>
         </div>
       </li>
       <li class="entry">
@@ -345,32 +371,13 @@ footer {
         <span class="meta">Summer 2025</span>
         <div class="body">
           <span class="title">Georgia Tech · Graduate Teaching Assistant</span>
-          <p>Bioengineering Statistics (BMED 2400). Supervised two junior researchers on HiCo-EL.</p>
+          <p>Bioengineering Statistics (BMED 2400). I also supervised two junior researchers on HiCo-EL.</p>
         </div>
       </li>
     </ul>
   </section>
 
-  <section id="publications">
-    <h2>Selected publications</h2>
-
-    <h3>Under review</h3>
-    <ul class="list tight">
-      <li class="entry"><span class="meta">2026</span><p class="pub"><span class="authors"><b>A. J. B. Lee</b>, C. S. Mitchell.</span> <span class="ptitle">Defenses Against Wrong Suggestions Can Also Cost the Benefit of Correct Ones in Medical QA.</span> <span class="venue">Under review at ACL Rolling Review.</span></p></li>
-      <li class="entry"><span class="meta">2026</span><p class="pub"><span class="authors"><b>A. J. B. Lee</b>, C. S. Mitchell.</span> <span class="ptitle">Telling Apart What Fine-Tuning Against Wrong Diagnostic Suggestions Gains and Loses.</span> <span class="venue">Under review at ACL Rolling Review.</span></p></li>
-      <li class="entry"><span class="meta">2026</span><p class="pub"><span class="authors"><b>A. J. B. Lee</b>, C. S. Mitchell.</span> <span class="ptitle">Recovery Is Not Provenance: A Source-Substitution Audit of VLM Activation Patching in Medical VQA.</span> <span class="venue">Under review at AAAI 2027.</span></p></li>
-    </ul>
-
-    <h3>Published</h3>
-    <ul class="list tight">
-      <li class="entry"><span class="meta">2026</span><p class="pub"><span class="authors"><b>A. J. B. Lee</b>, P. Bathala, P. Malhotra, C. Ye, C. S. Mitchell.</span> <span class="ptitle">HiCo-EL: Encoding Ontology Structure into Bi-Encoder Entity Linking.</span> <span class="venue">EMNLP 2026.</span></p></li>
-      <li class="entry"><span class="meta">2026</span><p class="pub"><span class="authors"><b>A. J. B. Lee</b>*, J. Kang*, S. Kim*, H. Jeong.</span> <span class="ptitle">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders.</span> <span class="venue">NeurIPS 2026 Workshop on AI for Drug Discovery (AI4DD).</span> *Equal contribution.</p></li>
-    </ul>
-
-    <p class="note">Seven more peer-reviewed papers in biomedical ML (CCS Explorer, IEEE BigData 2022 Oral, and six journal articles) and conference presentations from 2017 to 2022 are listed in my <a href="cv.pdf">CV</a>.</p>
-  </section>
-
-  <footer>Updated October 2026</footer>
+  <footer>Updated December 2026</footer>
 
 </div>
 
