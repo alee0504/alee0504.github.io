@@ -247,7 +247,7 @@ footer {
         <span class="meta">PIA · 2026</span>
         <div class="body">
           <span class="title">Highly dynamic whole-body motions with a learned world model</span>
-          <p>I trained SuperMimic-based motion-tracking policies and ran them on our G1. Instead of estimating policy gradients from noisy simulator rollouts as PPO does, SuperMimic fits a differentiable world model to logged simulator transitions and backpropagates the return through short imagined rollouts, with a critic for the return beyond them. The policies run motions such as backflips, side flips, and cartwheels on the real robot.</p>
+          <p>Instead of estimating policy gradients from noisy simulator rollouts as PPO does, SuperMimic fits a differentiable world model to logged simulator transitions and backpropagates the return through short imagined rollouts. I trained motion-tracking policies this way and ran them on our G1 for backflips, side flips, and cartwheels.</p>
           <span class="refs">Builds on SuperMimic (Liao et al., CoRL 2026)</span>
         </div>
       </li>
@@ -266,7 +266,7 @@ footer {
         <span class="meta">PIA · 2026</span>
         <div class="body">
           <span class="title">From text to robot motion through body-surface correspondence</span>
-          <p>Human motion generated from text with Kimodo on the SOMA body model is skinned into a body mesh and retargeted to the G1 through point-cloud correspondence between the human and robot body surfaces, learned with a PointNet autoencoder under contact, joint-limit, and floor constraints, rather than through skeleton-based joint mapping. I trained motion-tracking policies on the retargeted references and ran them on the robot.</p>
+          <p>Text-generated human motion (Kimodo, SOMA body model) is retargeted to the G1 through point-cloud correspondence between the human and robot body surfaces, learned with a PointNet autoencoder, rather than skeleton-based joint mapping. I trained motion-tracking policies on the retargeted references and ran them on the robot.</p>
           <span class="refs">Builds on UMR (Cao et al., 2026)</span>
         </div>
       </li>
@@ -275,7 +275,7 @@ footer {
         <div class="body">
           <span class="title">Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking</span>
           <span class="sub"><b>A. J. B. Lee</b> · <span class="venue">In preparation</span></span>
-          <p>A policy trained on many motions wastes practice on what it already does well and on what it cannot yet do at all. SGAP favors intervals the robot sometimes completes unassisted and gives rarely completed ones extra attempts with temporary torso support. At equal budgets on a simulated G1 (3 seeds), it raised success on hard LAFAN1 segments to 73.3% from 57.7% with SONIC's failure-based sampling, and full-clip success on 138 AMASS test clips to 82.6% from 69.3%. The lead held in MuJoCo without retraining (118 vs. 98 clips, one seed).</p>
+          <p>Chooses which motion intervals one policy practices and gives rarely completed ones temporary torso support. At equal budgets on a simulated G1 (3 seeds), it raised hard LAFAN1 segment success to 73.3% from 57.7% with SONIC's failure-based sampling, and full-clip success on 138 AMASS test clips to 82.6% from 69.3%.</p>
         </div>
       </li>
     </ul>

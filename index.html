@@ -209,7 +209,7 @@ footer {
     <p class="role">Ph.D. candidate, Machine Learning · Georgia Tech &nbsp;/&nbsp; Research Intern · PIA Robotics</p>
 
     <div class="bio">
-      <p>I study what training changes in a model's behavior, in language models and in robots. In language models I find where an unwanted behavior comes from inside the model, change it with targeted post-training or steering, and measure what the change takes away as well as what it fixes. My Ph.D. work does this for a sycophancy-like failure, following a confident but wrong suggestion, in medical question answering, where a wrong answer has a real cost.</p>
+      <p>I study what training changes in a model's behavior, in language models and in robots. In language models I find where an unwanted behavior comes from inside the model, change it with targeted post-training or steering, and measure what the change takes away as well as what it fixes.</p>
       <p>I'm finishing a Ph.D. in Machine Learning at Georgia Tech (expected May 2027), advised by Cassie S. Mitchell, after training in neuroscience. Since August 2026 I've been a research intern at PIA Robotics, a humanoid startup, where I started with no robotics background and now train whole-body control policies that run on a Unitree G1, including backflips and side flips. I've changed fields a few times, and learning a new one from the ground up is the part I enjoy most.</p>
       <p class="market"><strong>I'm on the job market</strong> for research scientist and research engineer roles in LLM post-training and alignment and in robot learning, starting in 2027.</p>
     </div>
@@ -269,7 +269,7 @@ footer {
         <div class="body">
           <span class="title">Disentangling Suggestion Bias and Discrimination in Fine-Tuned Language Models</span>
           <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">Under review, ACL Rolling Review</span></span>
-          <p>Fine-tuning Llama-3.1-8B to resist wrong diagnostic suggestions also costs accuracy when the suggestion is right. The loss comes from weaker suggestion bias, not weaker discrimination, which rises (AUROC 0.684 → 0.741). Activation patching places the two changes at different tokens, so steering only the suggestion tokens recovers 59% of the lost accuracy while keeping 79% of the discrimination gain.</p>
+          <p>Fine-tuning Llama-3.1-8B to resist wrong suggestions costs accuracy when the suggestion is right because it weakens suggestion bias, not discrimination, which rises (AUROC 0.684 → 0.741). Steering only the suggestion tokens recovers 59% of the loss while keeping 79% of the discrimination gain.</p>
         </div>
       </li>
       <li class="entry">
@@ -277,7 +277,7 @@ footer {
         <div class="body">
           <span class="title">When the Suggestion Is Right: The Cost of Sycophancy Defenses in Medical QA</span>
           <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">Under review, ACL Rolling Review</span></span>
-          <p>I pair each wrong suggestion with the same sentence naming the correct answer and compare each defense with random deletion of the suggestion at the same gain. Published prompt defenses cost Llama-3.1-8B 5.1–14.5 points more accuracy under correct suggestions than random deletion on MedMCQA, a cost that checks without suggestions miss. Gates that use the model's answer without the suggestion keep more of that accuracy in all three models on both datasets.</p>
+          <p>Pairing each wrong suggestion with the same sentence naming the correct answer shows that published prompt defenses cost Llama-3.1-8B 5.1–14.5 points more accuracy under correct suggestions than random deletion. Gates that use the model's answer without the suggestion keep more of that accuracy in all three models.</p>
         </div>
       </li>
       <li class="entry">
@@ -285,7 +285,7 @@ footer {
         <div class="body">
           <span class="title">Learning from All-Wrong Answer Groups with First-Token Search</span>
           <span class="sub"><b>A. J. B. Lee</b>, C. S. Mitchell · <span class="venue">In preparation</span></span>
-          <p>When every sampled answer to a question is wrong, GRPO gets no learning signal from it. FTS-GRPO recovers the signal by searching the model's ranked first tokens for a correct answer during training, and improves TriviaQA exact match over continued GRPO by 1.07–2.50 points across Qwen3-8B, Llama-3.1-8B, and Qwen3-14B.</p>
+          <p>When every sampled answer is wrong, GRPO gets no learning signal. Searching the model's ranked first tokens for a correct answer recovers it and improves TriviaQA exact match by 1.07–2.50 points over continued GRPO across three models.</p>
         </div>
       </li>
     </ul>
@@ -300,7 +300,7 @@ footer {
         <span class="meta">PIA · 2026</span>
         <div class="body">
           <span class="title">Acrobatic whole-body motions on a real humanoid</span>
-          <p>I trained SuperMimic-based motion-tracking policies, which learn a differentiable world model of the robot and backpropagate through imagined rollouts, and ran them on our G1 for highly dynamic motions such as backflips, side flips, and cartwheels. Earlier, I developed the company's sim-to-real pipeline for whole-body locomotion in about two months: PPO in Isaac Lab, sim-to-sim checks in MuJoCo, and deployment on the G1 in C++. <a href="robotics/">More on the robot page</a>.</p>
+          <p>I trained SuperMimic-based motion-tracking policies, which learn through a differentiable world model, and ran them on our G1 for backflips, side flips, and cartwheels. Earlier, I developed the company's sim-to-real locomotion pipeline (Isaac Lab, MuJoCo, C++ on the G1) in about two months. <a href="robotics/">More on the robot page</a>.</p>
         </div>
       </li>
       <li class="entry">
@@ -308,7 +308,7 @@ footer {
         <div class="body">
           <span class="title">Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking</span>
           <span class="sub"><b>A. J. B. Lee</b> · <span class="venue">In preparation</span></span>
-          <p>A policy trained on many motions wastes practice on what it already does well and on what it cannot yet do at all. SGAP favors intervals the robot sometimes completes unassisted and gives rarely completed ones extra attempts with temporary torso support. At equal budgets on a simulated G1 (3 seeds), it raised success on hard LAFAN1 segments to 73.3% from 57.7% with SONIC's failure-based sampling.</p>
+          <p>Chooses which motion intervals one policy practices and gives rarely completed ones temporary torso support. On a simulated G1 it raised success on hard LAFAN1 segments to 73.3% from 57.7% with SONIC's failure-based sampling (3 seeds).</p>
         </div>
       </li>
     </ul>
@@ -320,7 +320,7 @@ footer {
         <div class="body">
           <span class="title">Homeostatic Landscape Mapping: From Pathological Displacement to Restorative Leverage in Alzheimer's Disease</span>
           <span class="sub">X. Guo*, J. Xie*, <b>A. J. B. Lee</b>*, et al., C. S. Mitchell · <span class="venue">Under review, Nature Biomedical Engineering</span> · *Equal contribution</span>
-          <p>Learns disease-directed dynamics from cognitively normal to AD/MCI tau-PET states with flow matching, then trains a controller against the frozen dynamics to model restoration. Without staging supervision it reproduces the Braak ordering of regional tau (Spearman ρ = 0.51 in ADNI, 0.41 in NACC).</p>
+          <p>Learns disease-directed tau-PET dynamics with flow matching and trains a controller against them to model restoration. It reproduces the Braak ordering of regional tau without staging supervision (ρ = 0.51 in ADNI, 0.41 in NACC).</p>
         </div>
       </li>
       <li class="entry">
@@ -328,7 +328,7 @@ footer {
         <div class="body">
           <span class="title">HiCo-EL: Encoding Ontology Structure into Bi-Encoder Entity Linking</span>
           <span class="sub"><b>A. J. B. Lee</b>, P. Bathala, P. Malhotra, C. Ye, C. S. Mitchell · <span class="venue">Findings of EMNLP 2026</span></span>
-          <p>Builds an ontology's type hierarchy into a bi-encoder entity linker through hierarchical contrastive pretraining. State-of-the-art R@1 on MedMentions (72.1 vs. 68.4) and NCBI Disease, with a 9.6-point gain on diseases unseen in training.</p>
+          <p>Builds an ontology's type hierarchy into a bi-encoder entity linker: state-of-the-art R@1 on MedMentions (72.1 vs. 68.4) and NCBI Disease, and +9.6 on diseases unseen in training.</p>
         </div>
       </li>
       <li class="entry">
@@ -336,7 +336,7 @@ footer {
         <div class="body">
           <span class="title">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders</span>
           <span class="sub"><b>A. J. B. Lee</b>*, J. Kang*, S. Kim*, H. Jeong · <span class="venue">NeurIPS 2026 Workshop on AI for Drug Discovery</span> · *Equal contribution</span>
-          <p>Work from LG AI Research. DCCD-J replaces an alternating covariance estimate that collapses on real single-cell perturbation data with a jointly optimized Cholesky parameterization, and achieves the best held-out likelihood on all 5 benchmarks and confounder-recovery F1 of 0.93 vs. 0.23.</p>
+          <p>From LG AI Research: a jointly optimized Cholesky parameterization for cyclic causal discovery, with the best held-out likelihood on all 5 benchmarks and confounder-recovery F1 of 0.93 vs. 0.23.</p>
         </div>
       </li>
     </ul>
