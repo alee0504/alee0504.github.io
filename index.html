@@ -164,60 +164,86 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:375px){#videos .clips{gap:13px 6px}.frame .play{width:22px;height:22px;left:4px;top:4px}#videos .name{font-size:11.5px}#simulation th,#simulation td{font-size:12px;padding-inline:2px}}
 @media print{.gallery{display:none}.technical:not([open]){display:none}}
 
+.paper .methods[open]>.study-copy{padding:1px 0 4px 16px;border-left:2px solid #a5c7be;max-width:780px}
+.methods .study-copy p{font-size:14.5px;margin:0 0 9px}
+.methods .study-copy p:last-child{margin:0}
+.cv-ref{font-size:13px;font-weight:600}
+#ongoing{display:block}
+#biomedical-nlp .paper{padding:17px 0}
+#biomedical-nlp h3{font-size:18px}
+#biomedical-nlp .paper:first-of-type{padding-top:3px}
+#deployment .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+@media(max-width:960px){#deployment .grid{grid-template-columns:1fr;gap:13px}}
+@media(max-width:580px){nav .items{display:grid;grid-template-columns:auto auto auto auto;width:100%;gap:8px}nav .items a{white-space:nowrap}}
+@media(max-width:375px){nav .items{grid-template-columns:1fr 1fr;gap:6px 20px}nav .items a{font-size:13px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#ongoing">Manuscripts</a><a href="#experience">Experience</a></div><a class="cv" href="cv.pdf?v=23"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
+<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#publications">Research</a><a href="#biomedical-nlp">Biomedical NLP</a><a href="#experience">Experience</a><a href="#all-publications">Publications</a></div><a class="cv" href="cv.pdf?v=25"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
 <main id="main">
 <section class="hero">
 <div><h1>Albert J. Lee</h1>
 <p class="affil">Ph.D. candidate in Machine Learning<span class="dot"> · </span><span class="university">Georgia Tech</span></p>
-<p>I work on language models, biomedical machine learning and robot learning. With my advisor Cassie S. Mitchell, I use activation patching and steering to study how fine-tuning changes which suggestions a language model follows.</p>
-<p>I developed <a href="#hico-el">HiCo-EL</a> for biomedical entity linking and studied gene regulation at <a href="#dccd-j">LG AI Research</a>. At <a href="#robotics">PIA Robotics</a>, I trained and deployed whole-body control policies on a humanoid robot.</p>
+<p>I study how fine-tuning changes the way language models respond to advice. With my advisor, Cassie S. Mitchell, I use activation patching and steering to understand why a model can get better at spotting bad advice yet ignore good advice more often.</p>
+<p>My work in <a href="#biomedical-nlp">biomedical NLP</a> includes <a href="#hico-el">HiCo-EL</a>, a method for linking medical terms to concepts. I also studied gene regulation at <a href="#dccd-j">LG AI Research</a> and trained and deployed humanoid control policies at <a href="#robotics">PIA Robotics</a>.</p>
 <p class="availability">I expect to graduate in <strong>May 2027</strong> and am seeking <strong>Research Scientist</strong> and <strong>Research Engineer</strong> roles in LLM post-training and alignment, biomedical ML or robot learning.</p>
 <div class="links">
- <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=23"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
+ <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=25"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
 <aside class="focus" id="research" aria-label="Research areas">
 <section><h2>Language models</h2>
 <p>Can a model resist misleading advice and still use correct suggestions?</p>
 <div><a href="#suggestion-bias">Suggestion bias</a><a href="#medical-qa">Sycophancy defenses</a></div></section>
 <section><h2>Biomedical machine learning</h2>
-<p>What can we learn from biomedical text, single-cell data and brain scans?</p>
-<div><a href="#hico-el">HiCo-EL</a><a href="#dccd-j">DCCD-J</a><a href="#hlm">Tau imaging</a><a href="#als-dynamics">ALS</a></div></section>
+<p>Can models link unfamiliar disease names to the right concepts and predict the effects of unseen gene perturbations?</p>
+<div><a href="#hico-el">HiCo-EL</a><a href="#dccd-j">DCCD-J</a><a href="#hlm">Tau imaging</a><a href="#biomedical-nlp">Biomedical NLP</a></div></section>
 <section><h2>Robot learning</h2>
 <p>How much help does a humanoid need to learn a movement it rarely completes on its own?</p>
 <div><a href="#sgap">SGAP</a><a href="#videos">8 G1 demonstrations</a></div></section>
 </aside>
 </section>
-<section class="section" id="publications"><div class="row"><h2>Selected publications</h2><a href="#all-publications">More publications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<section class="section" id="publications"><div class="row"><h2>Selected research</h2><a href="#all-publications">Additional publications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 <article class="paper" id="hico-el">
  <div class="tag"><a href="https://aclanthology.org/2026.findings-emnlp.103/">Findings of EMNLP 2026</a></div>
  <div><h3><a href="https://aclanthology.org/2026.findings-emnlp.103/">HiCo-EL: Encoding Ontology Structure into Bi-Encoder Entity Linking <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong>, Prasanth Bathala, Puru Malhotra, Christophe Ye, Cassie S. Mitchell</div>
- <p>HiCo-EL uses the structure of a biomedical ontology to align mentions in text with the concepts they refer to. It achieved <strong>SOTA Recall@1</strong> under the BioEL protocol on MedMentions ST21PV (72.1%) and NCBI Disease (78.1%), beating ArboEL by 9.6 percentage points on unseen disease concepts.</p></div>
+ <p>HiCo-EL uses the hierarchy of a biomedical ontology to match mentions in text to concepts. It achieved <strong>SOTA Recall@1</strong> under the BioEL protocol on MedMentions ST21PV (72.1%) and NCBI Disease (78.1%), outperforming ArboEL by 9.6 percentage points on previously unseen NCBI Disease concepts.</p>
+<details class="technical methods" id="hico-method"><summary>How the ontology helps</summary>
+<div class="study-copy"><p>We trained two encoders, one for mentions in text and one for concepts. Each learns the relationships in the ontology, and a depth-weighted contrastive loss aligns their representations.</p>
+<p>On MedMentions, Recall@1 fell from 72.1% to 66.4% without alignment and to 68.4% without the hierarchy. Recall@5 rose from 83.0% with ArboEL to 87.0% with HiCo-EL.</p>
+<p><a class="cv-ref" href="cv.pdf?v=25#page=2">Research details in the CV · p. 2</a></p></div></details></div>
 </article>
-<article class="paper" id="dccd-j">
- <div class="tag"><a href="https://neurips.cc/virtual/2026/161207">NeurIPS 2026<br>AI4DD Workshop</a></div>
- <div><h3><a href="https://openreview.net/forum?id=CGq4YpVxRt">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">Jiyeon Kang, Songseong Kim, Hyemin Jung, Taehui Yun, <strong>Albert J. Lee</strong>, Jongseong Jang</div>
- <p>DCCD-J separates regulation in gene feedback loops from the effects of hidden common causes. It improved predictions for previously unseen interventions on Perturb-CITE-seq and Replogle Perturb-seq.</p></div>
-</article>
-</section>
-<section class="section" id="ongoing"><div class="row"><h2>Research manuscripts</h2></div>
+<span id="ongoing" aria-hidden="true"></span>
 <article class="paper" id="suggestion-bias">
  <div class="tag">Committed to NAACL 2027</div>
  <div><h3>Disentangling Suggestion Bias and Discrimination in Fine-Tuned Language Models</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
- <p>Fine-tuning Llama-3.1-8B improved its ability to distinguish good advice from bad (AUROC 0.684 → 0.741 on development pairs), yet accuracy fell when the advice was correct. Steering the model at suggestion tokens recovered <strong>59% of that loss</strong> while retaining 79% of the AUROC gain.</p></div>
+ <p>Fine-tuning improved Llama’s ability to distinguish correct from incorrect suggestions (AUROC 0.684 → 0.741 on development pairs), yet accuracy fell when the advice was correct. Steering activations at suggestion tokens recovered <strong>59% of the lost accuracy</strong> while retaining 79% of the AUROC gain.</p>
+<details class="technical methods" id="bias-method"><summary>How we separated bias from discrimination</summary>
+<div class="study-copy"><p>We paired synthetic clinical cases from MedEinst that shared answer choices but had different diagnoses. This let us measure two things separately with Llama-3.1-8B-Instruct. How often did the model follow advice? How well did it distinguish good advice from bad?</p>
+<p>We swapped activations between the base and fine-tuned models. Patching the tokens that carried the suggestion transferred the shift in the tendency to follow advice, with little change in discrimination.</p>
+<p><a class="cv-ref" href="cv.pdf?v=25#page=2">Research details in the CV · p. 2</a></p></div></details></div>
 </article>
 <article class="paper" id="medical-qa">
  <div class="tag">Committed to NAACL 2027</div>
  <div><h3>When the Suggestion Is Right: The Cost of Sycophancy Defenses in Medical QA</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
- <p>When three prompt defenses and random deletion gave Llama the same protection against bad advice on MedMCQA, the defenses cost 5.1–14.5 percentage points more accuracy on correct advice. Our confidence gate preserved more accuracy than deletion across all six model–dataset pairs.</p></div>
+ <p>On MedMCQA, three prompts reduced Llama’s accuracy with correct advice by <strong>5.1–14.5 percentage points more</strong> than randomly removing suggestions, at equal gains with misleading advice. A confidence-based rule preserved more accuracy than random removal across all six model–dataset pairs.</p>
+<details class="technical methods" id="qa-method"><summary>How we tested the defenses</summary>
+<div class="study-copy"><p>We asked each question with a correct suggestion, an incorrect suggestion and no suggestion. We then varied how often we removed the suggestion until the baseline and the defense gave the same improvement on misleading advice.</p>
+<p>Tests without suggestions missed the cost to Llama. On MedMCQA, the same prompts outperformed random removal for Mistral. Our alternative uses a second pass without the suggestion to measure confidence in the proposed answer and choose between the two responses. It needs no weight updates or answer key at inference.</p>
+<p><a class="cv-ref" href="cv.pdf?v=25#page=2">Research details in the CV · p. 2</a></p></div></details></div>
+</article>
+<article class="paper" id="hlm">
+ <div class="tag">Under review at Nature Biomedical Engineering</div>
+ <div><h3>Homeostatic Landscape Mapping: From Pathological Displacement to Restorative Leverage in Alzheimer’s Disease</h3><div class="authors">X. Guo*, J. Xie*, <strong>Albert J. Lee</strong>*, et al. · * Equal contribution</div>
+ <p>We used flow matching to model differences in regional tau-PET patterns across cognitive groups and stochastic optimal control to simulate interventions in individual brain regions. The model recovered regional Braak ordering without stage labels (Spearman ρ = 0.51 in ADNI and 0.41 in NACC).</p>
+<details class="technical methods" id="hlm-method"><summary>What the simulations measure</summary>
+<div class="study-copy"><p>We compared regional patterns in cognitively healthy adults and people with mild cognitive impairment or Alzheimer’s disease. We held the learned dynamics fixed and simulated changes in individual regions to study how the full pattern responded.</p>
+<p><a class="cv-ref" href="cv.pdf?v=25#page=3">Research details in the CV · p. 3</a></p></div></details></div>
 </article>
 <article class="paper" id="sgap">
  <div class="tag">Ready for submission</div>
  <div><h3>Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking</h3><div class="authors"><strong>Albert J. Lee</strong></div>
- <p>SGAP prioritizes motion segments the robot sometimes completes unaided and briefly supports its torso on harder retries so it can practice what comes next. At equal training budgets in the same simulated G1 tracker, unassisted success on hard segments exceeded SONIC’s failure-based sampler by <strong>15.62 percentage points on LAFAN1</strong> and <strong>8.09 on AMASS</strong>.</p>
+ <p>SGAP prioritizes motion segments the robot sometimes completes unaided and briefly supports its torso on harder retries so it can practice what comes next. With the same training budget in Isaac Sim, SGAP improved unassisted success on hard segments over SONIC’s failure-based sampler by <strong>15.62 percentage points on LAFAN1</strong> and <strong>8.09 on AMASS</strong>.</p>
 <details class="technical" id="simulation"><summary>SGAP method and results</summary>
 <div class="study-copy">
 <p class="question">How can a humanoid learn to take its first step if it keeps falling while getting up?</p>
@@ -248,22 +274,33 @@ html:has(dialog[open]){overflow:hidden}
 </div>
 </details></div>
 </article>
-<article class="paper" id="hlm">
- <div class="tag">Under review at Nature Biomedical Engineering</div>
- <div><h3>Homeostatic Landscape Mapping: From Pathological Displacement to Restorative Leverage in Alzheimer’s Disease</h3><div class="authors">X. Guo*, J. Xie*, <strong>Albert J. Lee</strong>*, et al. · *Equal contribution</div>
- <p>We used flow matching to model changes in regional tau-PET patterns and simulated interventions with stochastic optimal control. The model recovered regional Braak ordering without stage labels (Spearman ρ = 0.51 in ADNI and 0.41 in NACC).</p></div>
+</section>
+<section class="section" id="biomedical-nlp"><div class="row"><h2>Biomedical NLP</h2><a href="cv.pdf?v=25#page=3">CV · p. 3</a></div>
+<article class="paper" id="semnet">
+ <div class="tag">Big Data and Cognitive Computing · 2026</div>
+ <div><h3><a href="https://doi.org/10.3390/bdcc10060171">SemNet Explorer: An Evidence-Grounded Knowledge Graph–LLM Framework for Multi-Scale Mechanistic Reporting Across Biomedical Domains <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">X. He, D. Camacho, L. Moukheiber, M. Iyer, B. Zhao, C. Ye, B. Nursal, X. Guo, <strong>Albert J. Lee</strong>, &amp; C. S. Mitchell</div>
+ <p>I designed methods and curated data to ground LLM-generated reports in a knowledge graph built from PubMed abstracts. For reports about specific concepts, restricting prompts to mediators supported by the graph improved both content and clarity.</p></div>
+</article>
+<article class="paper" id="trialsieve">
+ <div class="tag">Bioengineering · 2025</div>
+ <div><h3><a href="https://doi.org/10.3390/bioengineering12050486">TrialSieve: A Comprehensive Biomedical Information Extraction Framework for PICO, Meta-Analysis, and Drug Repurposing <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">D. Kartchner*, H. Turner*, C. Ye*, I. Al-Hussaini, B. Nursal, <strong>Albert J. Lee</strong>, J. Deng, C. Curtis, H. Cho, E. L. Duvaris, C. Jackson, C. E. Shanks, S. Y. Tan, S. Ramalingam, &amp; C. S. Mitchell</div>
+ <p>I developed software for a benchmark that links interventions and outcomes to clinical trial arms. TrialSieve covers <strong>52,638 labeled spans</strong> across 20 categories in 1,609 PubMed abstracts.</p></div>
+</article>
+<article class="paper" id="ccs-explorer">
+ <div class="tag">IEEE Big Data 2022<br>Oral</div>
+ <div><h3><a href="https://doi.org/10.1109/BigData55660.2022.10020807">CCS Explorer: Relevance Prediction, Extractive Summarization, and Named Entity Recognition from Clinical Cohort Studies <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">I. Al-Hussaini, D. N. An, <strong>Albert J. Lee</strong>, S. Bi, &amp; C. S. Mitchell</div>
+ <p>CCS Explorer combines extractive summarization and entity recognition for clinical cohort studies. BioBERT achieved 0.843 AUROC for sentence relevance, and PubMedBERT averaged 77.8% micro-F1 across patient, intervention and outcome entities.</p><a class="more" href="https://arxiv.org/abs/2211.00201">arXiv <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 </article>
 </section>
-<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=23">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=25">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <div class="timeline">
-<div class="date">Aug 2021 – Present</div><p><strong>Graduate Research Assistant · Georgia Tech</strong><br>At the Laboratory for Pathology Dynamics, I use <a href="#suggestion-bias">activation patching and steering</a> to study how fine-tuning affects suggestion bias. I also built <a href="#medical-qa">paired tests for medical question answering</a> and developed <a href="#hico-el">HiCo-EL</a> for biomedical entity linking.</p>
+<div class="date">Aug 2021 – Present</div><p><strong>Graduate Research Assistant · Georgia Tech</strong><br>At the Laboratory for Pathology Dynamics, I use <a href="#suggestion-bias">activation patching and steering</a> to study how fine-tuning affects suggestion bias. I designed <a href="#medical-qa">tests for medical question answering</a>, developed <a href="#hico-el">HiCo-EL</a> and mentored two junior researchers on the project.</p>
 <div class="date">Sep – Nov 2026</div><div class="experience-g1" id="robotics">
 <p><strong>Research Intern · PIA Robotics</strong><br>I built the company’s sim-to-real locomotion pipeline in about two months and used MorphMimic’s differentiable world model to train the Unitree G1 to perform backflips, side flips and cartwheels. In a separate demonstration, an <a href="#simulation">SGAP</a> policy brought the G1 from its hands and knees to standing.</p>
 <details class="technical" id="deployment"><summary>Policy training and deployment</summary>
 <div class="grid">
 <div><h4>From simulation to hardware</h4><p>I trained locomotion policies with PPO in Isaac Lab using rsl_rl, tested them in MuJoCo and deployed them on the G1 in C++.</p></div>
-<div><h4>Acrobatic motion tracking</h4><p>I trained the G1 to perform backflips, side flips and cartwheels using MorphMimic, a SuperMimic-style framework. It learns a world model from simulator transitions. I optimized the policies by backpropagating through motion sequences predicted by that model.</p></div>
-<div><h4>Adapting the simulator</h4><p>In mjlab and MuJoCo Warp, I matched the simulator’s inertia and actuator settings to the G1. I held leg joint friction at values estimated from the robot and randomized waist joint friction during training.</p></div>
+<div><h4>Acrobatic motion tracking</h4><p>MorphMimic learns a differentiable world model from simulator transitions. I optimized the policies by backpropagating through motion sequences predicted by that model.</p></div>
 <div><h4>From text to robot motion</h4><p>I trained policies to track Kimodo-generated human motions in SOMA format after retargeting to the G1. I deployed the policies on the physical robot.</p></div></div>
 </details>
 <figure id="videos" class="gallery">
@@ -294,20 +331,16 @@ html:has(dialog[open]){overflow:hidden}
   <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2 22 12 4 22Z"/></svg></span><span class="duration">0:20</span></span><span class="name">Stair climbing</span></a>
 </div>
 </figure></div>
-<div class="date">May – Aug 2026</div><p><strong>Research Intern · LG AI Research</strong><br>In the Bio Intelligence Lab, I used attribution scores from single-cell foundation models to select genes for causal graphs. I developed <a href="#dccd-j">DCCD-J</a> with the team to study gene regulation in feedback loops.</p>
-<div class="date">Summer 2025</div><p><strong>Graduate Teaching Assistant · Georgia Tech</strong><br>Bioengineering Statistics (BMED 2400). I also mentored two junior researchers on HiCo-EL.</p>
+<div class="date">May – Aug 2026</div><p><strong>Research Intern · LG AI Research</strong><br>In the Bio Intelligence Lab, I used attribution scores from single-cell foundation models to select genes for causal graphs. I identified near-singular covariance estimates and developed <a href="#dccd-j">DCCD-J</a> with the team. We jointly estimated regulatory coefficients and a Cholesky factor to keep the latent covariance positive definite.</p>
+<div class="date">Summer 2025</div><p><strong>Graduate Teaching Assistant · Georgia Tech</strong><br>Introduction to Bioengineering Statistics (BMED 2400).</p>
 <div class="date">Expected May 2027</div><p><strong>Ph.D. in Machine Learning · Georgia Tech</strong><br>Biomedical Engineering, Georgia Tech and Emory University. Advisor: Cassie S. Mitchell.</p>
 <div class="date">May 2019</div><p><strong>B.S. in Neuroscience · Georgia Tech</strong><br>Faculty Honors.</p></div></section>
-<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=23#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
-<p class="note">* Equal contribution. My earlier publications also appear under Albert Lee and Albert J. B. Lee.</p><article class="paper" id="ccs-explorer">
- <div class="tag">IEEE Big Data 2022<br>Oral</div>
- <div><h3><a href="https://doi.org/10.1109/BigData55660.2022.10020807">CCS Explorer: Relevance Prediction, Extractive Summarization, and Named Entity Recognition from Clinical Cohort Studies <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">I. Al-Hussaini, D. N. An, <strong>Albert J. Lee</strong>, S. Bi, &amp; C. S. Mitchell</div>
- <p>BioBERT achieved 0.843 AUROC for sentence relevance. PubMedBERT averaged 77.8% micro-F1 across patient, intervention and outcome entities.</p><a class="more" href="https://arxiv.org/abs/2211.00201">arXiv <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
-</article>
-<article class="paper" id="semnet">
- <div class="tag">Big Data and Cognitive Computing · 2026</div>
- <div><h3><a href="https://doi.org/10.3390/bdcc10060171">SemNet Explorer: An Evidence-Grounded Knowledge Graph–LLM Framework for Multi-Scale Mechanistic Reporting Across Biomedical Domains <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">X. He, D. Camacho, L. Moukheiber, M. Iyer, B. Zhao, C. Ye, B. Nursal, X. Guo, <strong>Albert J. Lee</strong>, &amp; C. S. Mitchell</div>
- <p>I contributed methods and data curation for reports grounded in a PubMed knowledge graph. Restricting reports to graph-supported mediators helped most on focused questions.</p></div>
+<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=25#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<p class="note">* Equal contribution. My earlier publications also appear under Albert Lee and Albert J. B. Lee.</p>
+<article class="paper" id="dccd-j">
+ <div class="tag"><a href="https://neurips.cc/virtual/2026/161207">NeurIPS 2026<br>AI4DD Workshop</a></div>
+ <div><h3><a href="https://openreview.net/forum?id=CGq4YpVxRt">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">Jiyeon Kang, Songseong Kim, Hyemin Jung, Taehui Yun, <strong>Albert J. Lee</strong>, Jongseong Jang</div>
+ <p>DCCD-J models gene regulation in feedback loops while accounting for hidden common causes. It improved predictions for unseen interventions on Perturb-CITE-seq and Replogle Perturb-seq.</p></div>
 </article>
 <article class="paper" id="vasculopathy">
  <div class="tag">American Journal of Hematology · 2026</div>
@@ -318,11 +351,6 @@ html:has(dialog[open]){overflow:hidden}
  <div class="tag">Journal of Clinical Medicine · 2025</div>
  <div><h3><a href="https://doi.org/10.3390/jcm14217562">Education, Sex, and Age Shape Rey Complex Figure Performance in Cognitively Normal Adults: An Interpretable Machine Learning Study <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong>*, B. Zhao*, J. J. Lah, S. E. John, D. W. Loring, &amp; C. S. Mitchell</div>
  <p>I compared three classifier families in 926 cognitively healthy adults. Copy time, immediate-recall time and Montreal Cognitive Assessment scores ranked highest across the random forest models.</p></div>
-</article>
-<article class="paper" id="trialsieve">
- <div class="tag">Bioengineering · 2025</div>
- <div><h3><a href="https://doi.org/10.3390/bioengineering12050486">TrialSieve: A Comprehensive Biomedical Information Extraction Framework for PICO, Meta-Analysis, and Drug Repurposing <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">D. Kartchner*, H. Turner*, C. Ye*, I. Al-Hussaini, B. Nursal, <strong>Albert J. Lee</strong>, J. Deng, C. Curtis, H. Cho, E. L. Duvaris, C. Jackson, C. E. Shanks, S. Y. Tan, S. Ramalingam, &amp; C. S. Mitchell</div>
- <p>I contributed software for a benchmark linking interventions and outcomes to treatment groups across 1,609 PubMed abstracts, with 52,638 annotated spans in 20 categories.</p></div>
 </article>
 <article class="paper" id="als-dynamics">
  <div class="tag">International Journal of Molecular Sciences · 2025</div>
@@ -345,20 +373,20 @@ html:has(dialog[open]){overflow:hidden}
  <script>
 (() => {
   function reveal(hash) {
-    if (hash !== '#simulation' && hash !== '#deployment') return;
+    if (!hash) return;
     const section = document.getElementById(hash.slice(1));
-    if (!section || section.open) return;
+    if (!section || section.tagName !== 'DETAILS' || section.open) return;
     section.open = true;
     (section.closest("article") || section).scrollIntoView({block: "start"});
   }
   window.addEventListener('hashchange', () => reveal(location.hash));
-  for (const link of document.querySelectorAll('a[href="#simulation"],a[href="#deployment"]')) {
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.hash === location.hash) reveal(link.hash);
     });
   }
-  if (location.hash === '#simulation' || location.hash === '#deployment') {
+  if (location.hash) {
     window.addEventListener('load', () => reveal(location.hash), {once:true});
   }
 })();
