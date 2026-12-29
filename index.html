@@ -145,22 +145,22 @@ html:has(dialog[open]){overflow:hidden}
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#ongoing">Manuscripts</a><a href="#experience">Experience</a></div><a class="cv" href="cv.pdf?v=20"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
+<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#ongoing">Manuscripts</a><a href="#experience">Experience</a></div><a class="cv" href="cv.pdf?v=21"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
 <main id="main">
 <section class="hero">
 <div><h1>Albert J. Lee</h1>
 <p class="affil">Ph.D. candidate in Machine Learning<span class="dot"> · </span><span class="university">Georgia Tech</span></p>
 <p>I work on language models, biomedical machine learning and robot learning. With my advisor Cassie S. Mitchell, I use activation patching and steering to study how fine-tuning changes which suggestions a language model follows.</p>
-<p>My background is in neuroscience. I developed <a href="#hico-el">HiCo-EL</a> to link biomedical terms to an ontology and studied gene regulation at <a href="#dccd-j">LG AI Research</a>. At <a href="robotics/index.html">PIA Robotics</a>, I trained and deployed whole-body control policies on a humanoid robot.</p>
+<p>My background is in neuroscience. I developed <a href="#hico-el">HiCo-EL</a> for biomedical entity linking and studied gene regulation at <a href="#dccd-j">LG AI Research</a>. At <a href="robotics/index.html">PIA Robotics</a>, I trained and deployed whole-body control policies on a humanoid robot.</p>
 <p class="availability">I expect to graduate in <strong>May 2027</strong> and am seeking <strong>Research Scientist</strong> and <strong>Research Engineer</strong> roles in LLM post-training and alignment, biomedical ML or robot learning.</p>
 <div class="links">
- <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=20"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
+ <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=21"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
 <aside class="focus" id="research" aria-label="Research areas">
 <section><h2>Language models</h2>
 <p>Can a model resist misleading advice and still use correct suggestions?</p>
-<div><a href="#suggestion-bias">Post-training</a><a href="#medical-qa">Medical QA</a><a href="#fts-grpo">FTS-GRPO</a></div></section>
+<div><a href="#suggestion-bias">Suggestion bias</a><a href="#medical-qa">Sycophancy defenses</a></div></section>
 <section><h2>Biomedical machine learning</h2>
-<p>How can we infer gene regulation and disease progression from biological data?</p>
+<p>What can we learn from biomedical text, single-cell data and brain scans?</p>
 <div><a href="#hico-el">HiCo-EL</a><a href="#dccd-j">DCCD-J</a><a href="#hlm">Tau imaging</a><a href="#als-dynamics">ALS</a></div></section>
 <section><h2>Robot learning</h2>
 <p>How much help does a humanoid need to learn a movement it rarely completes on its own?</p>
@@ -188,7 +188,7 @@ html:has(dialog[open]){overflow:hidden}
 <article class="paper" id="suggestion-bias">
  <div class="tag">Committed to NAACL 2027</div>
  <div><h3>Disentangling Suggestion Bias and Discrimination in Fine-Tuned Language Models</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
- <p>On development pairs, fine-tuning Llama-3.1-8B improved its ability to distinguish good advice from bad (AUROC 0.684 → 0.741), yet accuracy fell when the advice was correct. Steering the model at suggestion tokens recovered <strong>59% of that loss</strong> while retaining 79% of the AUROC gain.</p></div>
+ <p>Fine-tuning Llama-3.1-8B improved its ability to distinguish good advice from bad (AUROC 0.684 → 0.741 on development pairs), yet accuracy fell when the advice was correct. Steering the model at suggestion tokens recovered <strong>59% of that loss</strong> while retaining 79% of the AUROC gain.</p></div>
 </article>
 <article class="paper" id="medical-qa">
  <div class="tag">Committed to NAACL 2027</div>
@@ -200,18 +200,13 @@ html:has(dialog[open]){overflow:hidden}
  <div><h3><a href="robotics/index.html#sgap">Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong></div>
  <p>SGAP prioritizes motion segments the robot sometimes completes unaided and briefly supports its torso on harder retries so it can practice what comes next. At equal training budgets in the same simulated G1 tracker, unassisted success on hard segments exceeded SONIC’s failure-based sampler by <strong>15.62 percentage points on LAFAN1</strong> and <strong>8.09 on AMASS</strong>.</p><a class="more" href="robotics/index.html#sgap">Method and results <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 </article>
-<article class="paper" id="fts-grpo">
- <div class="tag">In preparation</div>
- <div><h3>Learning from All-Wrong Answer Groups with First-Token Search</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
- <p>When every answer sampled by GRPO is wrong, a binary correctness reward gives them all the same score. Searching alternative first tokens to recover a correct answer improved TriviaQA exact match by 1.07–2.50 percentage points over continued GRPO across three models.</p></div>
-</article>
 <article class="paper" id="hlm">
  <div class="tag">Under review at Nature Biomedical Engineering</div>
  <div><h3>Homeostatic Landscape Mapping: From Pathological Displacement to Restorative Leverage in Alzheimer’s Disease</h3><div class="authors">X. Guo*, J. Xie*, <strong>Albert J. Lee</strong>*, et al. · *Equal contribution</div>
  <p>We used flow matching to model changes in regional tau-PET patterns and simulated interventions with stochastic optimal control. The model recovered regional Braak ordering without stage labels (Spearman ρ = 0.51 in ADNI and 0.41 in NACC).</p></div>
 </article>
 </section>
-<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=20">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=21">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <div class="timeline">
 <div class="date">Aug 2021 – Present</div><p><strong>Graduate Research Assistant · Georgia Tech</strong><br>At the Laboratory for Pathology Dynamics, I use <a href="#suggestion-bias">activation patching and steering</a> to study how fine-tuning affects suggestion bias. I also built <a href="#medical-qa">paired tests for medical question answering</a> and developed <a href="#hico-el">HiCo-EL</a> for biomedical entity linking.</p>
 <div class="date">Sep – Nov 2026</div><div class="experience-g1" id="robotics"><p><strong>Research Intern · PIA Robotics</strong><br>I built the sim-to-real locomotion pipeline in about two months, training PPO policies in Isaac Lab, testing them in MuJoCo and deploying them on the G1 in C++. I trained acrobatic policies with MorphMimic’s differentiable world model. In a separate <a href="robotics/index.html#sgap">SGAP demonstration</a>, the G1 rose from its hands and knees to standing.</p><figure id="videos" class="gallery"><div class="clips-head"><strong>Unitree G1</strong><a href="robotics/index.html#videos">All 8 videos <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
@@ -226,7 +221,7 @@ html:has(dialog[open]){overflow:hidden}
 <div class="date">Summer 2025</div><p><strong>Graduate Teaching Assistant · Georgia Tech</strong><br>Bioengineering Statistics (BMED 2400). I also mentored two junior researchers on HiCo-EL.</p>
 <div class="date">Expected May 2027</div><p><strong>Ph.D. in Machine Learning · Georgia Tech</strong><br>Biomedical Engineering, Georgia Tech and Emory University. Advisor: Cassie S. Mitchell.</p>
 <div class="date">May 2019</div><p><strong>B.S. in Neuroscience · Georgia Tech</strong><br>Faculty Honors.</p></div></section>
-<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=20#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=21#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <p class="note">* Equal contribution. My earlier publications also appear under Albert Lee and Albert J. B. Lee.</p><article class="paper" id="ccs-explorer">
  <div class="tag">IEEE Big Data 2022<br>Oral</div>
  <div><h3><a href="https://doi.org/10.1109/BigData55660.2022.10020807">CCS Explorer: Relevance Prediction, Extractive Summarization, and Named Entity Recognition from Clinical Cohort Studies <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">I. Al-Hussaini, D. N. An, <strong>Albert J. Lee</strong>, S. Bi, &amp; C. S. Mitchell</div>
