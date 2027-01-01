@@ -140,6 +140,14 @@ html:has(dialog[open]){overflow:hidden}
 #simulation th:nth-child(3){width:22%}
 #simulation th:last-child{width:26%}
 #simulation td{white-space:nowrap}
+#simulation .joint-errors th:first-child{width:33%}
+#simulation .joint-errors th:nth-child(2){width:21%}
+#simulation .joint-errors th:nth-child(3){width:26%}
+#simulation .joint-errors th:last-child{width:20%}
+#simulation .joint-errors tbody td{color:var(--type);font-weight:400}
+#simulation .joint-errors strong{color:var(--a)}
+#sgap-trials[open] summary{margin-bottom:12px}
+#simulation .joint-errors tbody th{font-weight:500;overflow-wrap:anywhere}
 #simulation details>summary{font-size:14px}
 #simulation div:last-child{margin-bottom:7px}
 /* Eight G1 demonstrations within the internship entry */
@@ -181,7 +189,7 @@ html:has(dialog[open]){overflow:hidden}
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#publications">Research</a><a href="#biomedical-nlp">Biomedical NLP</a><a href="#experience">Experience</a><a href="#all-publications">Publications</a></div><a class="cv" href="cv.pdf?v=27"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
+<header><nav aria-label="Main navigation"><div class="items"><a href="#main">About</a><a href="#publications">Research</a><a href="#biomedical-nlp">Biomedical NLP</a><a href="#experience">Experience</a><a href="#all-publications">Publications</a></div><a class="cv" href="cv.pdf?v=29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> CV (PDF)</a></nav></header>
 <main id="main">
 <section class="hero">
 <div><h1>Albert J. Lee</h1>
@@ -190,7 +198,7 @@ html:has(dialog[open]){overflow:hidden}
 <p>My work in <a href="#biomedical-nlp">biomedical NLP</a> includes <a href="#hico-el">HiCo-EL</a>, a method for linking medical terms to concepts. I also studied gene regulation at <a href="#dccd-j">LG AI Research</a> and trained and deployed humanoid control policies at <a href="#robotics">PIA Robotics</a>.</p>
 <p class="availability">I expect to graduate in <strong>May 2027</strong> and am seeking <strong>Research Scientist</strong> and <strong>Research Engineer</strong> roles in LLM post-training and alignment, biomedical ML or robot learning.</p>
 <div class="links">
- <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=27"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
+ <a href="mailto:albert.jb.lee@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M3 6l9 7 9-7"/></svg> Email</a><a href="cv.pdf?v=29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg> CV (PDF)</a><a href="https://github.com/alee0504">GitHub <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="https://aclanthology.org/people/albert-lee/">ACL Anthology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div></div>
 <aside class="focus" id="research" aria-label="Research areas">
 <section><h2>Language models</h2>
 <p>Can a model resist misleading advice and still use correct suggestions?</p>
@@ -207,33 +215,37 @@ html:has(dialog[open]){overflow:hidden}
 <article class="paper" id="hico-el">
  <div class="tag"><a href="https://aclanthology.org/2026.findings-emnlp.103/">Findings of EMNLP 2026</a></div>
  <div><h3><a href="https://aclanthology.org/2026.findings-emnlp.103/">HiCo-EL: Encoding Ontology Structure into Bi-Encoder Entity Linking <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong>, Prasanth Bathala, Puru Malhotra, Christophe Ye, Cassie S. Mitchell</div>
- <p>HiCo-EL uses the hierarchy of a biomedical ontology to match mentions in text to concepts. It achieved <strong>SOTA Recall@1</strong> under the BioEL protocol on MedMentions ST21PV (72.1%) and NCBI Disease (78.1%), outperforming ArboEL by 9.6 percentage points on previously unseen NCBI Disease concepts.</p>
+ <p>HiCo-EL uses a biomedical ontology to link mentions in text to concepts. It achieved <strong>SOTA Recall@1</strong> in the BioEL comparison on MedMentions ST21PV (72.1%) and NCBI Disease (78.1%), improving on ArboEL by 3.7 and 1.8 percentage points, respectively.</p>
 <details class="technical methods" id="hico-method"><summary>How the ontology helps</summary>
-<div class="study-copy"><p>We trained two encoders, one for mentions in text and one for concepts. Each learns the relationships in the ontology, and a depth-weighted contrastive loss aligns their representations.</p>
+<div class="study-copy"><p>We jointly trained a mention encoder and a concept encoder. Each learns the ontology hierarchy in its own embedding space, while a depth-weighted loss aligns the two spaces. We kept ArboEL’s subsequent fine-tuning unchanged to isolate the effect of pretraining.</p>
+<p>The largest gains over ArboEL came on frequent MedMentions entities (+6.3 percentage points) and on NCBI Disease concepts unseen in training (<strong>+9.6 points</strong>).</p>
 <p>On MedMentions, Recall@1 fell from 72.1% to 66.4% without alignment and to 68.4% without the hierarchy. Recall@5 rose from 83.0% with ArboEL to 87.0% with HiCo-EL.</p>
-<p><a class="cv-ref" href="cv.pdf?v=27#page=2">Research details in the CV · p. 2</a></p></div></details></div>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=2">Research details in the CV · p. 2</a></p></div></details></div>
 </article>
 <span id="ongoing" aria-hidden="true"></span>
 <article class="paper" id="suggestion-bias">
  <div class="tag">Committed to NAACL 2027</div>
  <div><h3>Disentangling Suggestion Bias and Discrimination in Fine-Tuned Language Models</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
- <p>On <strong>951 held-out pairs</strong>, fine-tuning helped Llama distinguish correct from incorrect suggestions (AUROC 0.721 → 0.765), yet its accuracy with correct advice fell from 88.3% to 65.6%. Steering activations at suggestion tokens recovered <strong>61% of the lost accuracy</strong> while retaining 79% of the AUROC gain.</p>
+ <p>On <strong>951 held-out pairs</strong>, supervised fine-tuning improved Llama’s accuracy with misleading advice (31.8% → 73.8%) but reduced it with correct advice (88.3% → 65.6%). Steering activations at suggestion tokens recovered <strong>61% of the lost accuracy</strong> while preserving 79% of the improvement in distinguishing correct from incorrect advice.</p>
 <details class="technical methods" id="bias-method"><summary>How we separated bias from discrimination</summary>
-<div class="study-copy"><p>We paired synthetic MedEinst cases with identical answer choices and different diagnoses. We separated how often a model followed advice from how well it judged that advice. We trained Llama-3.1-8B-Instruct with LoRA using supervised fine-tuning (SFT) and GRPO, and repeated SFT on Qwen2.5-7B-Instruct.</p>
+<div class="study-copy"><p>We paired synthetic MedEinst cases with identical answer choices and different diagnoses. We separated how often a model followed advice from how well it judged that advice. Using LoRA, we ran supervised fine-tuning (SFT) and GRPO separately on Llama-3.1-8B-Instruct and repeated SFT on Qwen2.5-7B-Instruct.</p>
 <p><strong>What changed after SFT?</strong> On 96 development pairs, Llama’s accuracy rose from 30.5% to 71.5% with incorrect suggestions but fell from 89.1% to 62.2% with correct ones. AUROC rose from 0.684 to 0.741.</p>
-<p><strong>Where did the shift occur?</strong> Patching suggestion tokens in both directions between base and fine-tuned Llama transferred part of the bias shift (normalized slopes of 0.35 and 0.57), with little change in discrimination measured without advice. At answer-option tokens, a four-dimensional subspace captured most of the effect of clinical findings on answer margins without advice. We tested it against a norm-matched random subspace.</p>
-<p><strong>How did steering compare?</strong> On development pairs, steering recovered 59% of lost accuracy with correct advice. At the same rate of following advice, it preserved 79% of the AUROC gain, compared with 44% for weight interpolation and 39% for activation interpolation. Adjusting the output logits gave similar accuracy.</p>
-<p><a class="cv-ref" href="cv.pdf?v=27#page=2">Research details in the CV · p. 2</a></p></div></details></div>
+<p><strong>Where did the shift occur?</strong> On 70 development pairs, patching layer 11 at suggestion tokens in both directions between base and fine-tuned Llama transferred part of the bias shift (normalized slopes of 0.35 and 0.57), with little change in discrimination measured without advice. At answer-option tokens, a four-dimensional subspace captured most of the effect of clinical findings on answer margins without advice. We tested it against a norm-matched random subspace.</p>
+<p><strong>How did steering compare?</strong> On 951 evaluation pairs, AUROC rose from 0.721 to 0.765 after fine-tuning. Steering brought accuracy with correct advice back to 79.4%, with 57.0% accuracy on misleading advice and an AUROC of 0.755. Adjusting output logits gave similar accuracy.</p>
+<p>At the same rate of following advice, steering retained 79% of the AUROC gain on both splits. Weight and activation interpolation retained 58% and 44% on evaluation pairs, compared with 44% and 39% on development pairs. Steering recovered 59% of the lost accuracy with correct advice on development pairs.</p>
+<p><strong>Did the effect transfer to Qwen?</strong> On the same 951 evaluation pairs, steering recovered 47% of the lost accuracy with correct advice. AUROC stayed close to the fine-tuned value (0.708 vs. 0.711).</p>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=2">Research details in the CV · p. 2</a></p></div></details></div>
 </article>
 <article class="paper" id="medical-qa">
  <div class="tag">Committed to NAACL 2027</div>
  <div><h3>When the Suggestion Is Right: The Cost of Sycophancy Defenses in Medical QA</h3><div class="authors"><strong>Albert J. Lee</strong>, Cassie S. Mitchell</div>
  <p>On MedMCQA, three prompts reduced Llama’s accuracy with correct advice by <strong>5.1–14.5 percentage points more</strong> than randomly removing suggestions, at equal gains with misleading advice. Our confidence gate improved accuracy with correct advice by <strong>1.5–10.1 points</strong> over random removal across all six model–dataset pairs.</p>
 <details class="technical methods" id="qa-method"><summary>How we tested the defenses</summary>
-<div class="study-copy"><p>We tested three prompt defenses and activation steering in Llama, Mistral and Qwen on 1,273 BiasMedQA and 256 MedMCQA questions. For each question, we supplied correct advice, incorrect advice or no advice. We varied the probability of removing the suggestion until the baseline and the defense achieved the same gain on misleading advice.</p>
+<div class="study-copy"><p>We tested three prompt defenses and activation steering in Llama, Mistral and Qwen on 1,273 BiasMedQA and 256 MedMCQA questions. For each question, we supplied correct advice, incorrect advice or no advice. For each defense, we calculated how often we would have to remove advice at random to match the gain on misleading advice. We then calculated the expected loss on correct advice. This comparison was possible in 22 of 24 prompt and steering tests.</p>
 <p><strong>Why the baseline matters.</strong> Tests without advice missed the cost of rejecting good advice. On MedMCQA, the extra losses for all three prompts in Llama remained significant after Holm correction across 24 comparisons. The same prompts beat random removal for Mistral.</p>
-<p><strong>Two ways to preserve correct advice.</strong> We ran the model a second time without advice. Our gate used the probability it assigned to the suggested option to choose between the two answers. A separate method partially restored hidden states from that second pass, improving accuracy with correct advice by <strong>3.6–4.9 percentage points</strong> over random removal on MedMCQA. Neither method requires weight updates or answer keys at inference.</p>
-<p><a class="cv-ref" href="cv.pdf?v=27#page=2">Research details in the CV · p. 2</a></p></div></details></div>
+<p><strong>When should the model use advice?</strong> Our gate first runs the model without advice. It runs the model again with advice only if the probability assigned to the suggested option meets a preset threshold. We calibrated the thresholds on 125 MedQA training questions and kept them fixed for both evaluation datasets.</p>
+<p><strong>Can we use the model’s hidden states instead?</strong> Partially restoring hidden states from the run without advice improved accuracy with correct advice by <strong>3.6–4.9 percentage points</strong> over random removal on MedMCQA. Neither method needs weight updates or answer keys at inference.</p>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=2">Research details in the CV · p. 2</a></p></div></details></div>
 </article>
 <article class="paper" id="hlm">
  <div class="tag">Under review at Nature Biomedical Engineering</div>
@@ -243,21 +255,23 @@ html:has(dialog[open]){overflow:hidden}
 <div class="study-copy"><p><strong>Learning the pattern.</strong> We analyzed <strong>3,630 tau-PET scans</strong> from cognitively normal adults and people with mild cognitive impairment or Alzheimer’s disease (2,320 scans from ADNI and 1,310 from NACC). We trained the models without Braak stage labels. The simulated time for each region to reach half its final increase in tau correlated with its Braak stage (Spearman ρ = 0.512 in ADNI and 0.408 in NACC).</p>
 <p><strong>Simulating restoration.</strong> We froze the learned disease dynamics and compared simulations with and without control across all 84 regions. In ADNI, control reduced the Fréchet distance to the cognitively normal reference distribution by <strong>86%</strong>, from 202.8 to 28.1.</p>
 <p><strong>Testing one region at a time.</strong> We allowed the controller to act on just one of 72 regions with Braak labels and measured the response across all 84 regions. We ranked the results by how closely they matched the reference distribution (Fréchet distance) and each scan’s starting state (paired L₂ distance). <strong>Eight regions</strong> ranked in the top 20 by both measures in both cohorts. Seven mapped to Braak stage V and the right fusiform to stage III. These simulations identify candidates for experimental testing.</p>
-<p><a class="cv-ref" href="cv.pdf?v=27#page=3">Research details in the CV · p. 3</a></p></div></details></div>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=3">Research details in the CV · p. 3</a></p></div></details></div>
 </article>
 <article class="paper" id="sgap">
  <div class="tag">Ready for submission</div>
- <div><h3>Where to Practice and How Much to Help: Curriculum Sampling for Multi-Motion Humanoid Tracking</h3><div class="authors"><strong>Albert J. Lee</strong></div>
- <p>SGAP prioritizes motion segments the robot sometimes completes unaided and briefly supports its torso on harder retries so it can practice what comes next. With the same training budget in Isaac Sim, SGAP improved unassisted success on hard segments over SONIC’s failure-based sampler by <strong>15.62 percentage points on LAFAN1</strong> and <strong>8.09 on AMASS</strong>.</p>
-<details class="technical" id="simulation"><summary>SGAP method and results</summary>
+ <div><h3>Where to Practice and How Much to Help: A Curriculum for Humanoid Motion Tracking</h3><div class="authors"><strong>Albert J. Lee</strong> et al.</div>
+ <p>SGAP helps a humanoid practice what comes after a difficult transition while preserving its chances to try that transition unaided. Compared with failure-based sampling, SGAP improved unassisted success on hard segments by <strong>15.62 percentage points on LAFAN1</strong> and <strong>8.09 on AMASS</strong> in simulation. On a physical G1, it reduced joint-angle error on <strong>5 of 7 motions</strong> tested with both policies.</p>
+<details class="technical" id="simulation"><summary>SGAP training, simulation results and physical G1 trials</summary>
 <div class="study-copy">
-<p class="question">How can a humanoid learn to take its first step if it keeps falling while getting up?</p>
-<p>Restarting before the rise gives the robot another chance to stand. Starting it in a perfect standing pose lets it practice walking. The missing experience is taking that first step while still regaining its balance.</p>
+<p class="question">How can a humanoid practice its first step if it keeps falling while getting up?</p>
+<p>Restarting before the rise gives the robot another chance to stand. Starting in a perfect standing pose lets it practice walking. Neither gives it much practice taking that first step while still regaining its balance.</p>
 <h4>Where to practice</h4>
-<p>I developed <strong>Survival-Guided Assisted Practice (SGAP)</strong> to train one policy to track many motions. The <a href="https://arxiv.org/html/2511.07820v4">failure-based sampler in SONIC</a> favors intervals where tracking often fails. I estimate the chance of completing each one-second interval from failures and time spent tracking without help. SGAP prioritizes intervals the robot sometimes completes on its own and reserves retries for selected intervals it almost never completes.</p>
-<h4>When to let go</h4>
-<p>On selected retries, the simulator briefly applies force and torque to the torso to help the robot through the transition. I measure how often the robot keeps tracking to a point just beyond the difficult movement. That success rate and a training schedule determine when to release support earlier and when to reduce its strength. I use every attempt to train the policy with PPO. Only fully unassisted attempts update the survival estimates. In the final quarter, I remove all support and shift more practice to difficult intervals.</p>
-<h4>Training at scale</h4><p>I trained one policy per motion library for a 29-DoF Unitree G1 in 4,096 parallel Isaac Sim environments. Each AMASS run used <strong>10,371 training clips and 3.93 billion environment steps</strong>.</p>
+<p>We developed <strong>Survival-Guided Assisted Practice (SGAP)</strong> to train one policy to track many motions. The <a href="https://arxiv.org/html/2511.07820v4">failure-based sampler in SONIC</a> favors intervals where tracking often fails. SGAP estimates the chance of getting through each one-second interval from failures and time spent tracking without support. It prioritizes intervals the robot sometimes completes and reserves retries for selected intervals it rarely completes.</p>
+<h4>How much to help</h4>
+<p>SGAP identifies the most failure-prone 0.2 seconds within each chosen interval. To add attempts with temporary torso support, SGAP reduces the chance of starting in other intervals. Each interval receiving support keeps its original probability of an unassisted start.</p>
+<p>Progress past the transition guides when to release support and how much force and torque to apply. All attempts train the PPO policy. Only unassisted attempts update survival estimates. We remove all support for the final quarter of training and allow more practice on difficult intervals.</p>
+<h4>Training at scale</h4>
+<p>We trained one policy per motion library for a 29-DoF Unitree G1 in 4,096 parallel Isaac Sim environments. Each AMASS run used <strong>10,371 training clips and 3.93 billion environment steps</strong>.</p>
 </div>
 <div class="results">
 <table>
@@ -266,44 +280,59 @@ html:has(dialog[open]){overflow:hidden}
 <tbody><tr><th scope="row">LAFAN1</th><td>57.70%</td><td><strong>73.32%</strong></td><td>+15.62 pp</td></tr>
 <tr><th scope="row">AMASS</th><td>36.03%</td><td><strong>44.12%</strong></td><td>+8.09 pp</td></tr></tbody>
 </table>
-<p class="note">Both curricula used the same G1 tracker and the same number of training steps per dataset. I classified a segment as hard if a policy trained with uniformly sampled starts succeeded on fewer than 20% of trials set aside to measure difficulty. The segments came from the training motions. Gains are in percentage points.</p>
+<p class="note">Both curricula used the same tracker and training budget. The baseline used SONIC’s sampler without support. We labeled a segment hard if a policy trained with uniform sampling succeeded on fewer than 20% of the trials set aside to measure difficulty. This criterion selected 156 LAFAN1 and 1,700 AMASS segments from the training motions. Gains are in percentage points.</p>
 </div>
 <div class="study-copy">
-<p>Across <strong>all segments</strong>, SGAP improved unassisted success by 2.89 percentage points on LAFAN1 and 1.75 on AMASS.</p><p><strong>Does assistance also help the failure-based sampler?</strong> Adding SGAP’s assisted practice procedure to that sampler raised final unassisted success from <strong>57.70% to 69.79%</strong> on hard LAFAN1 segments, with the sampler’s counts retained.</p>
-<details><summary>How much did extra retries alone help on LAFAN1?</summary>
-<p>On the same hard LAFAN1 segments, SGAP’s sampler alone reached 63.24%. Extra retries with zero force and torque brought it to 65.65%. With temporary support, it reached 70.79%. Those runs kept the sampling settings fixed after support ended. Reallocating practice toward difficult intervals in the final quarter brought the full curriculum to 73.32%.</p>
-<p>The total training budget stayed fixed. Episodes assigned support lasted longer and used 3.15% of all simulation steps, compared with 1.46% for the extra retries with zero force and torque.</p>
+<p>Across <strong>all segments</strong>, SGAP improved unassisted success by 2.89 percentage points on LAFAN1 and 1.75 on AMASS.</p>
+<details><summary>Does the benefit persist after support ends?</summary>
+<p>On hard LAFAN1 segments, our sampler alone reached 63.24% success. Extra retries with zero force and torque reached 65.65%. Adding support and checking progress past the transition reached 70.79%. With sampling limits fixed after withdrawal, the advantage over extra retries alone was <strong>5.13 percentage points after 5,000 unassisted iterations</strong>, calculated before rounding.</p>
+<p>The total training budget stayed fixed. Episodes assigned support lasted longer and used 3.15% of all simulation steps, compared with 1.46% for extra retries without support. Reallocating practice after support ended brought the full SGAP curriculum to 73.32%.</p>
+<p>Adding assisted practice to the failure-based sampler also improved hard-segment success, from 57.70% to 69.79% when the sampler retained its counts. Resetting its counts at withdrawal yielded 76.23%.</p>
 </details>
-<h4>From simulation to the Unitree G1</h4>
-<p>On 138 AMASS clips excluded from policy training, full-clip completion in Isaac Sim rose from 69.32% to 82.61% without domain randomization. Results from the first run informed configuration selection.</p>
-<p>I transferred the first run’s policies to MuJoCo without retraining. With physics simulated at 2,000 Hz, SGAP completed <strong>118 of 138 AMASS clips</strong>, compared with 98 for failure-based sampling.</p>
-<p>In a separate hardware demonstration, an AMASS-trained SGAP policy brought the G1 from its hands and knees to standing.</p>
+<h4>Transfer across simulators</h4>
+<p>We evaluated 138 AMASS clips excluded from policy training. Results on these clips informed configuration selection. In Isaac Sim, full-clip completion rose from 69.32% to 82.61% without domain randomization and from 70.05% to 83.33% with it.</p>
+<p>We transferred the first run’s policies to MuJoCo without retraining. At a physics rate of 2,000 Hz, SGAP completed <strong>118 of 138 clips</strong>, compared with 98 for failure-based sampling.</p>
+<h4>Tracking on a physical Unitree G1</h4>
+<p>We ran <strong>28 trials at 50 Hz</strong> across eight motions. Both policies were tested on seven. SGAP had lower mean absolute joint-angle error on five, including the rise from a crawl (15.09° to 13.06°) and a kick after jumping jacks (10.59° to 9.34°).</p>
+<details class="results" id="sgap-trials"><summary>Compare joint tracking on all seven shared motions</summary>
+<table class="joint-errors"><caption>Mean absolute error across 29 joints</caption>
+<thead><tr><th scope="col">Motion</th><th scope="col">Shared time</th><th scope="col">Failure-<wbr>based</th><th scope="col">SGAP</th></tr></thead>
+<tbody><tr><th scope="row">Crawl to stand</th><td>5.12 s</td><td>15.09°</td><td><strong>13.06°</strong></td></tr>
+<tr><th scope="row">Jumping jacks to kick</th><td>3.94 s</td><td>10.59°</td><td><strong>9.34°</strong></td></tr>
+<tr><th scope="row">Punch to walk</th><td>8.88 s</td><td>8.33°</td><td><strong>7.45°</strong></td></tr>
+<tr><th scope="row">Squat</th><td>2.08 s</td><td><strong>8.90°</strong></td><td>9.30°</td></tr>
+<tr><th scope="row">Crouch walk to stand</th><td>6.24 s</td><td>8.54°</td><td><strong>8.29°</strong></td></tr>
+<tr><th scope="row">Get-up B</th><td>6.36 s</td><td><strong>12.16°</strong></td><td>12.40°</td></tr>
+<tr><th scope="row">Get-up C</th><td>1.92 s</td><td>6.98°</td><td><strong>6.33°</strong></td></tr></tbody></table>
+<p class="note">Lower error is better. For each motion we measured from playback onset to the earliest stop across trials. Get-up A had no baseline trial. Incomplete records of operator contact and safety-line loads prevented us from scoring unassisted completion on the robot.</p>
+</details>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=3">Research details in the CV · p. 3</a></p>
 </div>
 </details></div>
 </article>
 </section>
-<section class="section" id="biomedical-nlp"><div class="row"><h2>Biomedical NLP</h2><a href="cv.pdf?v=27#page=3">CV · p. 3</a></div>
+<section class="section" id="biomedical-nlp"><div class="row"><h2>Biomedical NLP</h2><a href="cv.pdf?v=29#page=3">CV · p. 3</a></div>
 <article class="paper" id="semnet">
  <div class="tag">Big Data and Cognitive Computing · 2026</div>
  <div><h3><a href="https://doi.org/10.3390/bdcc10060171">SemNet Explorer: An Evidence-Grounded Knowledge Graph–LLM Framework for Multi-Scale Mechanistic Reporting Across Biomedical Domains <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">X. He, D. Camacho, L. Moukheiber, M. Iyer, B. Zhao, C. Ye, B. Nursal, X. Guo, <strong>Albert J. Lee</strong>, &amp; C. S. Mitchell</div>
- <p>I designed methods and curated data to ground LLM-generated reports in a knowledge graph built from PubMed abstracts. For reports about specific concepts, restricting prompts to mediators supported by the graph improved both content and clarity.</p></div>
+ <p>I designed methods and curated data for a system that grounds LLM-generated reports in a PubMed knowledge graph. Across 12 settings, an LLM judge found that graph-based prompts improved content and clarity more consistently for reports on individual concepts than for broad summaries.</p></div>
 </article>
 <article class="paper" id="trialsieve">
  <div class="tag">Bioengineering · 2025</div>
  <div><h3><a href="https://doi.org/10.3390/bioengineering12050486">TrialSieve: A Comprehensive Biomedical Information Extraction Framework for PICO, Meta-Analysis, and Drug Repurposing <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">D. Kartchner*, H. Turner*, C. Ye*, I. Al-Hussaini, B. Nursal, <strong>Albert J. Lee</strong>, J. Deng, C. Curtis, H. Cho, E. L. Duvaris, C. Jackson, C. E. Shanks, S. Y. Tan, S. Ramalingam, &amp; C. S. Mitchell</div>
- <p>I developed software for a benchmark that links interventions and outcomes to clinical trial arms. TrialSieve covers <strong>52,638 labeled spans</strong> across 20 categories in 1,609 PubMed abstracts.</p></div>
+ <p>I developed software for a benchmark that links interventions and outcomes to trial arms across <strong>1,609 PubMed abstracts</strong> (52,638 annotated spans in 20 categories). On the held-out entity labeling task, PubMedBERT achieved an F1 score of 0.639 and GPT-4o scored 0.506.</p></div>
 </article>
 <article class="paper" id="ccs-explorer">
  <div class="tag">IEEE Big Data 2022<br>Oral</div>
  <div><h3><a href="https://doi.org/10.1109/BigData55660.2022.10020807">CCS Explorer: Relevance Prediction, Extractive Summarization, and Named Entity Recognition from Clinical Cohort Studies <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">I. Al-Hussaini, D. N. An, <strong>Albert J. Lee</strong>, S. Bi, &amp; C. S. Mitchell</div>
- <p>CCS Explorer combines extractive summarization and entity recognition for clinical cohort studies. BioBERT achieved 0.843 AUROC for sentence relevance, and PubMedBERT averaged 77.8% micro-F1 across patient, intervention and outcome entities.</p><a class="more" href="https://arxiv.org/abs/2211.00201">arXiv <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+ <p>CCS Explorer ranks sentences, extracts summaries and identifies participants, interventions and outcomes in clinical cohort studies. BioBERT achieved 0.843 AUROC for sentence relevance, and the study reported <strong>77.8% micro-F1</strong> for entity extraction with PubMedBERT.</p><a class="more" href="https://arxiv.org/abs/2211.00201">arXiv <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 </article>
 </section>
-<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=27">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<section class="section experience" id="experience"><div class="row"><h2>Experience &amp; education</h2><a href="cv.pdf?v=29">Curriculum vitae <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <div class="timeline">
 <div class="date">Aug 2021 – Present</div><p><strong>Graduate Research Assistant · Georgia Tech</strong><br>At the Laboratory for Pathology Dynamics, I use <a href="#suggestion-bias">activation patching and steering</a> to study how fine-tuning affects suggestion bias. I designed <a href="#medical-qa">tests for medical question answering</a>, developed <a href="#hico-el">HiCo-EL</a> and mentored two junior researchers on the project.</p>
 <div class="date">Sep – Nov 2026</div><div class="experience-g1" id="robotics">
-<p><strong>Research Intern · PIA Robotics</strong><br>At this pre-seed humanoid robotics startup, I built the sim-to-real locomotion pipeline in about two months. I used MorphMimic’s differentiable world model to train the Unitree G1 to perform backflips, side flips and cartwheels. In a separate demonstration, an <a href="#simulation">SGAP</a> policy brought the G1 from its hands and knees to standing.</p>
+<p><strong>Research Intern · PIA Robotics</strong><br>At this pre-seed humanoid robotics startup, I built the sim-to-real locomotion pipeline in about two months. I used MorphMimic’s differentiable world model to train the Unitree G1 to perform backflips, side flips and cartwheels. In a separate study, we tested <a href="#simulation">SGAP</a> on a physical G1 in 28 trials, including a rise from hands and knees to standing.</p>
 <details class="technical" id="deployment"><summary>Policy training and deployment</summary>
 <div class="grid">
 <div><h4>From simulation to hardware</h4><p>I trained locomotion policies with PPO in Isaac Lab using rsl_rl, tested them in MuJoCo and deployed them on the G1 in C++.</p></div>
@@ -311,7 +340,7 @@ html:has(dialog[open]){overflow:hidden}
 <div><h4>From text to robot motion</h4><p>I trained policies to track Kimodo-generated human motions in SOMA format after retargeting to the G1. I deployed the policies on the physical robot.</p></div></div>
 </details>
 <figure id="videos" class="gallery">
-<figcaption class="clips-head"><strong>Unitree G1 · 8 hardware demos</strong><a href="https://www.youtube.com/playlist?list=PLZHJzPpuXV9A">YouTube playlist <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></figcaption>
+<figcaption class="clips-head"><strong>Unitree G1 · 8 PIA demos</strong><a href="https://www.youtube.com/playlist?list=PLZHJzPpuXV9A">YouTube playlist <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></figcaption>
 <div class="clips"><a href="https://www.youtube.com/shorts/1IfZAfp6g8E" class="clip" data-index="0" aria-label="Play Cartwheel on YouTube, 5 seconds">
   <span class="frame"><img src="robotics/g1-cartwheel.avif" alt="" width="405" height="720" decoding="async" loading="eager">
   <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 2 22 12 4 22Z"/></svg></span><span class="duration">0:05</span></span><span class="name">Cartwheel</span></a>
@@ -342,14 +371,14 @@ html:has(dialog[open]){overflow:hidden}
 <div class="date">Summer 2025</div><p><strong>Graduate Teaching Assistant · Georgia Tech</strong><br>Introduction to Bioengineering Statistics (BMED 2400).</p>
 <div class="date">Expected May 2027</div><p><strong>Ph.D. in Machine Learning · Georgia Tech</strong><br>Biomedical Engineering, Georgia Tech and Emory University. Advisor: Cassie S. Mitchell.</p>
 <div class="date">May 2019</div><p><strong>B.S. in Neuroscience · Georgia Tech</strong><br>Faculty Honors.</p></div></section>
-<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=27#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+<section class="section" id="all-publications"><div class="row"><h2>Additional publications</h2><a href="cv.pdf?v=29#page=4">Full bibliography <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
 <p class="note">* Equal contribution. My earlier publications also appear under Albert Lee and Albert J. B. Lee.</p>
 <article class="paper" id="dccd-j">
  <div class="tag"><a href="https://neurips.cc/virtual/2026/161207">NeurIPS 2026<br>AI4DD Workshop</a></div>
  <div><h3><a href="https://openreview.net/forum?id=CGq4YpVxRt">Separating Co-expression from Regulation in Cyclic Causal Discovery with Latent Confounders <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors">Jiyeon Kang, Songseong Kim, Hyemin Jung, Taehui Yun, <strong>Albert J. Lee</strong>, Jongseong Jang</div>
  <p>DCCD-J separates direct gene regulation from the effects of hidden common causes, even in networks with feedback loops. It avoided covariance collapse and lowered negative log-likelihood for unseen interventions on Perturb-CITE-seq and Replogle Perturb-seq.</p><details class="technical methods" id="dccd-method"><summary>How we tested the recovered networks</summary>
 <div class="study-copy"><p>In synthetic networks, we knew which genes directly regulated others and which shared hidden causes. DCCD-J recovered both the directed edges and the hidden confounding structure more accurately.</p>
-<p><a class="cv-ref" href="cv.pdf?v=27#page=1">Research experience in the CV · p. 1</a></p></div></details></div>
+<p><a class="cv-ref" href="cv.pdf?v=29#page=1">Research experience in the CV · p. 1</a></p></div></details></div>
 </article>
 <article class="paper" id="vasculopathy">
  <div class="tag">American Journal of Hematology · 2026</div>
@@ -359,7 +388,7 @@ html:has(dialog[open]){overflow:hidden}
 <article class="paper" id="rey-complex-figure">
  <div class="tag">Journal of Clinical Medicine · 2025</div>
  <div><h3><a href="https://doi.org/10.3390/jcm14217562">Education, Sex, and Age Shape Rey Complex Figure Performance in Cognitively Normal Adults: An Interpretable Machine Learning Study <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong>*, B. Zhao*, J. J. Lah, S. E. John, D. W. Loring, &amp; C. S. Mitchell</div>
- <p>I compared three classifier families in 926 cognitively healthy adults. Copy time, immediate-recall time and Montreal Cognitive Assessment scores ranked highest across the random forest models.</p></div>
+ <p>I compared three classifier families in 926 cognitively healthy adults. Copy time, immediate-recall time and Montreal Cognitive Assessment scores ranked highest when we combined feature rankings across random forests for education, sex and age.</p></div>
 </article>
 <article class="paper" id="als-dynamics">
  <div class="tag">International Journal of Molecular Sciences · 2025</div>
@@ -369,7 +398,7 @@ html:has(dialog[open]){overflow:hidden}
 <article class="paper" id="als-meta-analysis">
  <div class="tag">Frontiers in Neuroscience · 2023</div>
  <div><h3><a href="https://doi.org/10.3389/fnins.2022.1111763">Comparing Therapeutic Modulators of the SOD1 G93A Amyotrophic Lateral Sclerosis Mouse Pathophysiology <span class="out"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></h3><div class="authors"><strong>Albert J. Lee</strong>, T. E. Kittel, R. B. Kim, T. N. Bach, T. Zhang, &amp; C. S. Mitchell</div>
- <p>We analyzed 4,296 data points from 227 studies across nine treatment mechanisms. In end-stage mice, treatments targeting multiple mechanisms outperformed monotherapies.</p></div>
+ <p>We analyzed 4,296 data points from 227 studies across nine treatment mechanisms. In end-stage mice (day 131 onward), treatments targeting multiple mechanisms outperformed monotherapies.</p></div>
 </article>
 </section>
 </main>
